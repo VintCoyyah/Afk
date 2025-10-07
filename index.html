@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AFK Selamanya, Solid Solid Solid</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <style>
+        html, body {
+            background: linear-gradient(to right, rgb(5, 7, 127), rgb(6, 6, 60), rgb(21, 2, 66));
+            margin: 0;
+            overflow-x: hidden;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+        }
+
+        .nametag {
+            opacity: 0;
+            animation: toTop 2s forwards;
+            animation-delay: 1.3s;
+        }
+
+        @keyframes toTop {
+            from {
+                opacity: 0;
+            }
+            to {                                           
+                opacity: 1;
+            }
+        }
+
+        .setnav {
+            position: sticky;
+            z-index: 100;
+        }
+
+        .kotak-1 {
+            animation: toRight 2s forwards;
+        }
+
+        .kotak-2 {
+            animation: toBottom 2s forwards;
+        }
+
+        .kotak-3 {
+            animation: toLeft 2s forwards;
+        }
+
+        @keyframes toRight {
+            from {
+                transform: translateX(-300px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes toBottom {
+            from {
+                transform: translateY(-200px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes toLeft {
+            from {
+                transform: translateX(300px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes toSpawn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .f-afk {
+            opacity: 0;
+            animation: toSpawn 2s forwards;
+            animation-delay: 1.5s;
+            text-shadow: 
+            0 0 5px rgb(67, 118, 237),
+            0 0 10px rgb(67, 118, 237),
+            0 0 20px rgb(67, 118, 237),
+            0 0 25px rgb(67, 118, 237);
+        }
+
+        @keyframes kont {
+            0% {
+                transform: translateX(200px);
+            }
+            60% {
+                transform: translateX(-70px);
+            }
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .kontak {
+            animation: kont 1.5s forwards;
+        }
+
+        @keyframes infiImg {
+            0%{
+                transform: translateY(0px);
+            }
+            100% {
+                transform: translateY(15px);
+            }
+        }
+
+        @keyframes infinImg {
+            0% {
+                transform: translateX(0);
+            }
+            50% {
+                transform: translateX(15px);
+            }
+            100% {
+                transform: translateX(-15px);
+            }
+        }
+
+        .img-1 {
+            opacity: 0;
+            animation: toRight 2.3s forwards, infiImg 2.5s infinite alternate ease-in-out;
+            animation-delay: 2s, 4s;
+        }
+
+        .img-2 {
+            opacity: 0;
+            animation: toSpawn 2.5s forwards, infinImg 2.5s infinite alternate ease-in-out;
+            animation-delay: 2s, 4s;
+        }
+
+        .img-3 {
+            opacity: 0;
+            animation: toLeft 2.3s forwards, infiImg 2.5s infinite alternate ease-in-out;
+            animation-delay: 2s, 4s;
+        }
+
+        .afk-ab {
+            opacity: 0;
+            animation: SpawnAb 5s forwards;
+            animation-delay: 3s;
+        }
+
+        @keyframes SpawnAb {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .about-container {
+            opacity: 0;
+            animation-timeline: scroll();
+            animation: appearAn 3s forwards;
+            animation-delay: 1s;
+        }
+
+        @keyframes appearAn {
+            from {
+                opacity: 0;
+                transform: scale(0);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .glitch-effect {
+            position: relative;
+        }
+
+        .glitch-effect::before, .glitch-effect::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;            
+        }
+
+        .glitch-effect::before {
+            left: 2px;
+            text-shadow: -2px #008f11;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch 5s infinite linear alternate-reverse;
+        }
+
+        .glitch-effect::after {
+            left: -2px;
+            text-shadow: -2px #008f11;
+            clip: rect(44px, 450px, 56px, 0);
+            animation: glitch2 5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch {
+            0% { clip: rect(101px, 9999px, 56px, 0); }
+            10% { clip: rect(33px, 9999px, 144px, 0); }
+            20% { clip: rect(109px, 9999px, 102px, 0); }
+            30% { clip: rect(60px, 9999px, 119px, 0); }
+            40% { clip: rect(12px, 9999px, 149px, 0); }
+            50% { clip: rect(128px, 9999px, 69px, 0); }
+            60% { clip: rect(78px, 9999px, 103px, 0); }
+            70% { clip: rect(112px, 9999px, 88px, 0); }
+            80% { clip: rect(80px, 9999px, 45px, 0); }
+            90% { clip: rect(15px, 9999px, 99px, 0); }
+            100% { clip: rect(132px, 9999px, 134px, 0); }
+        }
+
+        @keyframes glitch2 {
+            0% { clip: rect(132px, 9999px, 76px, 0); }
+            10% { clip: rect(10px, 9999px, 134px, 0); }
+            20% { clip: rect(111px, 9999px, 149px, 0); }
+            30% { clip: rect(98px, 9999px, 90px, 0); }
+            40% { clip: rect(71px, 9999px, 115px, 0); }
+            50% { clip: rect(33px, 9999px, 49px, 0); }
+            60% { clip: rect(141px, 9999px, 39px, 0); }
+            70% { clip: rect(118px, 9999px, 22px, 0); }
+            80% { clip: rect(49px, 9999px, 104px, 0); }
+            90% { clip: rect(121px, 9999px, 51px, 0); }
+            100% { clip: rect(66px, 9999px, 113px, 0); }
+        }
+
+    .info {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(0,0,0,0.7);
+        color: #fff;
+        font-size: 14px;
+        padding: 6px;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(100%);
+        transition: all 0.3s ease;
+        z-index: 2;
+    }
+
+    .imgcontainer {
+        width: 100%;
+        overflow: hidden;
+        background: rgb(7, 7, 90);
+        height: 180px;
+        position: relative;
+        margin-bottom: 20px;
+        margin-top: 20px;
+        mask-image: linear-gradient(to right, transparent, rgb(22, 22, 24), rgb(22, 22, 24), transparent);
+    }
+
+    .item {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .item img {
+        height: 150px;
+        border-radius: 8px;
+        display: block;
+    }
+
+    .item:hover .info {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .imageanc {
+        display: flex;
+        gap: 15px;
+        position: absolute;
+        top: 14px;
+        left: 0;
+        animation-timeline: view();
+        animation: scroll 120s linear infinite;
+        width: max-content;
+    }
+
+    .imageancSM {
+        display: flex;
+        gap: 15px;
+        position: absolute;
+        top: 14px;
+        left: 0;
+        animation: scroll 10s linear infinite;
+        width: max-content;
+    }
+
+    @keyframes scroll {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-50%); }
+    }
+
+    .imgcontainer:hover .item {
+        opacity: 0.3;
+    }
+
+    .imgcontainer:hover .imageanc {
+        animation-play-state: paused !important;
+    }
+
+    .imgcontainer .item:hover {
+        opacity: 1;
+    }
+
+    .A1 {
+        animation-timeline: view();
+        animation: toRight 2s forwards;
+        animation-delay: 0.5s; 
+        opacity: 0;
+    }
+
+    .A2 {
+        animation-timeline: view();
+        animation: toLeft 2s forwards;
+        animation-delay: 0.5s;
+        opacity: 0;
+    }
+
+    .A3 {
+        animation-timeline: view();
+        animation: toRight 2s forwards;
+        opacity: 0;
+    }
+
+    .A4 {
+        animation-timeline: view();
+        animation: toLeft 2s forwards;
+        opacity: 0;
+    }
+
+    .A1HOV {
+        transition: transform 0.3s ease;
+    }
+
+    .A1HOV:hover {
+        transform: scale(1.02);
+    }
+
+    .A2HOV {
+        transition: transform 0.3s ease;
+    }
+
+    .A2HOV:hover {
+        transform: scale(1.02);
+    }
+
+    .A3HOV {
+        transition: transform 0.3s ease;
+    }
+
+    .A3HOV:hover {
+        transform: scale(1.02);
+    }
+
+    .A4HOV {
+        transition: transform 0.3s ease;
+    }
+
+    .A4HOV:hover {
+        transform: scale(1.02);
+    }
+
+    </style>
+
+</head>
+    <header class="fixed top-0 left-0 w-full z-50">
+        <nav class="bg-blue-800 px-4 py-5 flex justify-between items-center shadow-md">
+            <h1 class="text-white text-2xl font-bold select-none">AFK</h1>
+            <ul class="flex space-x-6">
+                <li>
+                    <a href="#homee" class="text-white hover:text-green-500 font-bold select-none hover:text-2xl duration-500 hover:underline focus:underline focus:text-2xl">Home</a>
+                </li>
+                <li>
+                    <a href="#about-containerr" class="text-white hover:text-green-500 font-bold select-none hover:text-2xl duration-500 hover:underline focus:underline">About</a>
+                </li>
+                <li>
+                    <a href="#item" class="text-white hover:text-green-500 font-bold select-none hover:text-2xl duration-500 hover:underline focus:underline">Achiev</a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+<body>
+    <main class="pt-24">
+    <div id="homee" class="bejir">
+        <h1 class="f-afk glitch-effect text-2xl w-sm:text-sm w-lg:text-lg text-center text-white select-none font-extrabold" data-text="Fo un dr">Founder</h1>
+        <div class="teras grid grid-cols-3 gap-4 mt-3">
+        <div class="kotak-1 bg-blue-800 font-extrabold py-5 px-5 ml-5 text-center rounded-xl select-none text-white">
+            <i class="nametag">Alastor</i>
+        </div>
+        <div class="kotak-2 bg-blue-800 font-extrabold py-5 px-5 text-center rounded-xl select-none text-white">
+            <i class="nametag">Kukukaka</i>
+        </div>
+        <div class="kotak-3 bg-blue-800 font-extrabold py-5 px-5 mr-5 text-center rounded-xl select-none text-white">
+            <i class="nametag">Ashurax</i>
+        </div>
+        </div>
+    </main>
+        <div class="grid grid-cols-3 gap-4 justify-center mb-0 pb-0">
+            <div class="img-1 py-5 px-5 mx-auto xl:w-80 select-none pointer-events-none"><img src="https://ik.imagekit.io/hclceparf/20250827_173143.png?updatedAt=1756292082943" alt="Andra" class="block mx-auto"></div>
+            <div class="img-2 py-5 px-5 mx-auto xl:w-80 select-none pointer-events-none"><img src="https://ik.imagekit.io/hclceparf/20250826_164936.png?updatedAt=1756201828861" alt="Fian" class="block mx-auto"></div>
+            <div class="img-3 py-5 px-5 mx-auto xl:w-80 select-none pointer-events-none"><img src="https://ik.imagekit.io/hclceparf/20250824_215154.png?updatedAt=1756047215759" alt="Vint" class="block mx-auto"></div>
+        </div>
+    </div>
+
+    <h1 class="afk-ab text-3xl text-white text-center font-mono py-3 select-none">About</h1>
+
+    <div id="about-containerr" class="about-container w-2xl:mt-10 w-xl:mt-10 rounded-lg relative">
+        <p class="w-lg:px-30 w-xl:px-60 w-2xl:px-60 text-white text-center break-words whitespace-normal select-none">On August 1st, 2025, three friends — Andra, Fian, and Kevint — decided to start something meaningful together. They shared a common passion for technology and a deep curiosity about programming. Wanting to challenge themselves and grow as a team, they created a group called AFK, named after the initials of their names.</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-5 mt-10">
+        <div class="A1HOV">
+            <div class="A1 border rounded-xl border-blue-500 border-4 bg-opacity-40 bg-blue-700 p-2">
+                <h1 class="text-center text-white text-2xl font-bold">
+                    Age
+                </h1>
+                <p class="text-center text-white font-mono">
+                    18, 17, 17
+                </p>
+            </div>
+        </div>
+        <div class="A2HOV">
+            <div class="A2 border rounded-xl border-blue-500 border-4 bg-opacity-40 bg-blue-700 p-2">
+                <h1 class="text-center text-white text-2xl font-bold">
+                    Location
+                </h1>
+                <p class="text-center text-white font-mono">
+                    Berlin
+                </p>
+            </div>
+        </div>
+    </div>
+
+        <div class="grid grid-cols-2 gap-5 mt-5">
+        <div class="A3HOV">
+            <div class="A3 border rounded-xl border-blue-500 border-4 bg-opacity-40 bg-blue-700 p-2">
+                <h1 class="text-center text-white text-2xl font-bold">
+                    Status
+                </h1>
+                <p class="text-center text-white font-mono">
+                    Software Engineer
+                </p>
+            </div>
+        </div>
+        <div class="A4HOV">
+            <div class="A4 border rounded-xl border-blue-500 border-4 bg-opacity-40 bg-blue-700 p-2">
+                <h1 class="text-center text-white text-2xl font-bold">
+                    Hobbies
+                </h1>
+                <p class="text-center text-white font-mono">
+                    Programming
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="picture-title mt-10 text-center text-white text-2xl font-extrabold">Achievement</h2>
+
+    <div class="imgcontainer">
+        <div class="imageanc sm:imageancSM" id="imageanc">
+            <div class="item" id="item">
+                <img src="https://picsum.photos/id/1015/300/200" alt="">
+                <div class="info">ipi</div>
+            </div>
+            <div class="item">
+                <img src="https://picsum.photos/id/1016/300/200" alt="">
+                <div class="info">upu</div>
+            </div>
+            <div class="item">
+                <img src="https://picsum.photos/id/1017/300/200" alt="">
+                <div class="info">apa</div>
+            </div>
+            <div class="item">
+                <img src="https://picsum.photos/id/1018/300/200" alt="">
+                <div class="info">opo</div>
+            </div>
+            <div class="item">
+                <img src="https://picsum.photos/id/1019/300/200" alt="">
+                <div class="info">epe</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-[#0e152a]/80 rounded-xl p-4 mt-4 mb-20 border border-cyan-500/20 flex">
+        <div class="flex-1">
+            <div class="rounded-xl overflow-hidden">
+                <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/0PASUthYyyteDhMzmsODhS?utm_source=generator" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy">    
+                </iframe>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white text-center w-screen py-5 px-4 fixed bottom-0 select-none">
+    <p>©Created by AFK, All rights reserved. Aug, 01, 2025</p>
+    <script>
+            const imgcontainer = document.querySelector(".imgcontainer");
+        const imageanc = document.getElementById("imageanc");
+
+    function fillTrack() {
+        const containerWidth = imgcontainer.offsetWidth;
+        while (imageanc.scrollWidth < containerWidth * 2) {
+            imageanc.innerHTML += imageanc.innerHTML;
+        }
+    }
+
+    fillTrack();
+    </script>
+</footer>
+</body>
+</html>
